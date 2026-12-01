@@ -6,4 +6,4 @@ Trying to see how many stars can i get on [Advent of Code 2026](https://adventof
 
 | Day | Done | Link | Notes |
 | --- | ---- | ---- | ----- |
-| 1   | [X]  | [goto](https://adventofcode.com/2026/day/1) | 
+| 1   | [X]  | [goto](https://adventofcode.com/2026/day/1) | Last year's day one was really easy for me but this really made me think. I did not get it on the first try so I'm a little bit embarrassed.

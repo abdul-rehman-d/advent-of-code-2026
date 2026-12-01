@@ -38,7 +38,7 @@ func TestPartA(t *testing.T) {
 }
 
 func TestPartB(t *testing.T) {
-	expected := 0
+	expected := 193050
 	result := PartB(data)
 
 	if expected != result {
