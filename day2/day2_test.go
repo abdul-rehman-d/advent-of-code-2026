@@ -28,14 +28,21 @@ func TestPartA(t *testing.T) {
 			t.Fatalf("\nExpected = %d\nResult = %d\n", expected, result)
 		}
 	}
-
 }
 
 func TestPartB(t *testing.T) {
-	expected := 0
-	result := PartB(data)
+	testCases := []testCase{
+		{I: "rybryb", O: 32},
+		{I: "vrvbvg", O: 33},
+		{I: "groovyyoyo", O: 55},
+		{I: "roygbvroygbvroygbv", O: 103},
+	}
+	for _, tc := range testCases {
+		expected := tc.O
+		result := PartB(tc.I)
 
-	if expected != result {
-		t.Fatalf("\nExpected = %d\nResult = %d\n", expected, result)
+		if expected != result {
+			t.Fatalf("\nExpected = %d\nResult = %d\n", expected, result)
+		}
 	}
 }
