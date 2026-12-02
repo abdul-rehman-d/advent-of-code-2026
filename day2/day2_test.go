@@ -5,16 +5,30 @@ import (
 )
 
 const (
-	data = `roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv`
+	data = `obbvb`
 )
 
-func TestPartA(t *testing.T) {
-	expected := 16
-	result := PartA(data)
+type testCase struct {
+	I string
+	O int
+}
 
-	if expected != result {
-		t.Fatalf("\nExpected = %d\nResult = %d\n", expected, result)
+func TestPartA(t *testing.T) {
+	testCases := []testCase{
+		{I: "obbvb", O: 16},
+		{I: "roygbv", O: 11},
+		{I: "vbgyor", O: 30},
+		{I: "vvvvvv", O: 35},
 	}
+	for _, tc := range testCases {
+		expected := tc.O
+		result := PartA(tc.I)
+
+		if expected != result {
+			t.Fatalf("\nExpected = %d\nResult = %d\n", expected, result)
+		}
+	}
+
 }
 
 func TestPartB(t *testing.T) {
