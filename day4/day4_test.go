@@ -5,17 +5,31 @@ import (
 )
 
 const (
-	data = `rgbrgbrgbr
+	data1 = `rgbrgbrgbr
 ?rv
 o??v???y
 ??bg?v??
 ??b?????
 ???`
+	data2 = `rro??
+?g
+?g???
+??r?????
+??g?
+??
+yy?v?o
+???v
+b?g??
+?y??v?or
+????r?o
+??
+?????
+?r??v?r`
 )
 
 func TestPartA(t *testing.T) {
 	expected := 16
-	result := PartA(data)
+	result := PartA(data1)
 
 	if expected != result {
 		t.Fatalf("\nExpected = %d\nResult = %d\n", expected, result)
@@ -23,8 +37,8 @@ func TestPartA(t *testing.T) {
 }
 
 func TestPartB(t *testing.T) {
-	expected := 0
-	result := PartB(data)
+	expected := 16
+	result := PartB(data2)
 
 	if expected != result {
 		t.Fatalf("\nExpected = %d\nResult = %d\n", expected, result)
