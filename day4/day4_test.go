@@ -1,0 +1,32 @@
+package day4
+
+import (
+	"testing"
+)
+
+const (
+	data = `rgbrgbrgbr
+?rv
+o??v???y
+??bg?v??
+??b?????
+???`
+)
+
+func TestPartA(t *testing.T) {
+	expected := 16
+	result := PartA(data)
+
+	if expected != result {
+		t.Fatalf("\nExpected = %d\nResult = %d\n", expected, result)
+	}
+}
+
+func TestPartB(t *testing.T) {
+	expected := 0
+	result := PartB(data)
+
+	if expected != result {
+		t.Fatalf("\nExpected = %d\nResult = %d\n", expected, result)
+	}
+}
