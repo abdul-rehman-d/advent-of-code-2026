@@ -1,0 +1,27 @@
+package day5
+
+import (
+	"testing"
+)
+
+const (
+	data = "[9] [*9] [/2] [1->9] [oct] [bksp]"
+)
+
+func TestPartA(t *testing.T) {
+	expected := 4268
+	result := PartA(data)
+
+	if expected != result {
+		t.Fatalf("\nExpected = %d\nResult = %d\n", expected, result)
+	}
+}
+
+func TestPartB(t *testing.T) {
+	expected := 0
+	result := PartB(data)
+
+	if expected != result {
+		t.Fatalf("\nExpected = %d\nResult = %d\n", expected, result)
+	}
+}
