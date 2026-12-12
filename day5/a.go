@@ -14,31 +14,23 @@ type Op struct {
 func PartA(data string) int {
 	data, _, _ = strings.Cut(data, "\n")
 	ops := parseOps(data)
-	n := 0
-	seen := map[int]bool{}
 
-	var explore func(int, Op, int) int
-	explore = func(value int, op Op, pressesLeft int) int {
-		value = op.call(value)
-		if pressesLeft == 1 {
-			if seen[value] {
-				return 0
+	lastnumbers := map[int]bool{}
+	lastnumbers[0] = true
+
+	for range 3 {
+		newNumbers := map[int]bool{}
+		for x := range lastnumbers {
+			for _, op := range ops {
+				newNumbers[op.call(x)] = true
 			}
-			seen[value] = true
-			return value
 		}
-		n := 0
-		for _, op := range ops {
-			n += explore(value, op, pressesLeft-1)
-		}
-		return n
+		lastnumbers = newNumbers
 	}
 
-	for _, op := range ops {
-		if op.kind == "append" || op.kind == "replace" {
-			v := explore(0, op, 3)
-			n += v
-		}
+	n := 0
+	for x := range lastnumbers {
+		n += x
 	}
 
 	return n
