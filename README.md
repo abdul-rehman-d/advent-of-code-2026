@@ -10,3 +10,4 @@ Trying to see how many stars can i get on [Advent of Code 2026](https://adventof
 | 2   | [X]  | [goto](https://adventofcode.com/2026/day/2) | Suprising, easier than Day 1. I guess I did do a hacky way.
 | 3   | [X]  | [goto](https://adventofcode.com/2026/day/3) | Part A was a breeze. Part B solution is really simple but i needed to look into it and get some hints to solve it, so i am a bit disappointed in myself.
 | 4   | [X]  | [goto](https://adventofcode.com/2026/day/4) | Easy peazy.
+| 5   | [X]  | [goto](https://adventofcode.com/2026/day/5) | Spent 2 days on it and realized that I was doing some silly shit because I went to an LLM for some help and it fucked me over. Finally watched the video, tried it, and helped crack (not completely give away the solution but cracked the solution). On part B I tried to do something fancy but it was just stupid. The final solution was actually pretty silly but works so I hope I do it better in day 6, though.
