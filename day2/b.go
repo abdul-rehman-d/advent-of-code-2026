@@ -18,7 +18,7 @@ func getIdx2(x rune) int {
 	return -1
 }
 
-func PartB(data string) int {
+func PartB(data string) string {
 	p, _, _ := strings.Cut(data, "\n")
 	program := []rune(p)
 

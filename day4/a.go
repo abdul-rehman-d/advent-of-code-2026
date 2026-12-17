@@ -2,6 +2,7 @@ package day4
 
 import (
 	"advent-of-code-2026/utils"
+	"fmt"
 )
 
 func verify(ins string, x int) bool {
@@ -28,7 +29,7 @@ func verify(ins string, x int) bool {
 	return true
 }
 
-func PartA(data string) int {
+func PartA(data string) string {
 	loi := utils.GetLines(data)
 	n := 0
 
@@ -42,5 +43,5 @@ func PartA(data string) int {
 		}
 	}
 
-	return n
+	return fmt.Sprintf("%d", n)
 }

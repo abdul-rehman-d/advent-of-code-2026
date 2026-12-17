@@ -1,6 +1,7 @@
 package day2
 
 import (
+	"fmt"
 	"strings"
 )
 
@@ -16,7 +17,7 @@ func getIdx(x rune) int {
 	return -1
 }
 
-func PartA(data string) int {
+func PartA(data string) string {
 	program, _, _ := strings.Cut(data, "\n")
 	totalDistance := 0 // distance
 	currIdx := 0
@@ -31,5 +32,5 @@ func PartA(data string) int {
 		currIdx = nextIdx
 	}
 
-	return totalDistance
+	return fmt.Sprintf("%d", totalDistance)
 }

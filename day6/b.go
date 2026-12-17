@@ -8,26 +8,21 @@ type DistanceMatrix = map[int]int
 type Coord = [2]int
 type OrientFunc = func(int, int) (int, int)
 
-const (
-	// TARGET = 7 // TEST
-	// ROWS   = 3 // TEST
-	TARGET = 2026 // MAIN CHALLENGE
-	ROWS   = 41   // MAIN CHALLENGE
-)
+func PartB(data string) string {
+	return solvePartB(data, 2026, 41, []Coord{{47, 30}, {29, 59}, {56, 35}})
+}
 
-func PartB(data string) int {
+func solvePartB(data string, target, rows int, shouldBe []Coord) string {
 	graph := makeGraph(data)
 
-	a, b := findTwoAdjacentCorner(graph)
+	a, b := findTwoAdjacentCorner(graph, rows)
 
-	// 1,2,3
+	// Coordinates for lights 1, 2, and 3 establish the orientation.
 	distances := make([]Coord, 3)
-	// shouldBe := []Coord{{11, 20}, {10, 22}, {12, 20}} // TEST
-	shouldBe := []Coord{{47, 30}, {29, 59}, {56, 35}} // MAIN CHALLENGE
 
 	for i := range 3 {
-		target := i + 1
-		x, y := getCoord(a, b, target, graph)
+		referenceID := i + 1
+		x, y := getCoord(a, b, referenceID, rows, graph)
 		distances[i] = [2]int{x, y}
 	}
 
@@ -37,12 +32,9 @@ func PartB(data string) int {
 		panic("transform is nil for some reason")
 	}
 
-	x, y := transform(getCoord(a, b, TARGET, graph))
+	x, y := transform(getCoord(a, b, target, rows, graph))
 
-	fmt.Println("Printing here because it's a coordinate and changing the function signature will mess everything up.")
-	fmt.Printf("Part B Answer => %d,%d\n", x+offset[0], y+offset[1])
-
-	return 0 // printing it above
+	return fmt.Sprintf("%d,%d", x+offset[0], y+offset[1])
 }
 
 func getCorrectOrientation(distances, shouldBe []Coord) (Coord, OrientFunc) {
@@ -76,13 +68,13 @@ outer:
 	return Coord{}, nil
 }
 
-func getCoord(a, b, target int, graph Graph) (int, int) {
+func getCoord(a, b, target, rows int, graph Graph) (int, int) {
 	distanceFromA := bfs(a, target, graph)
 	distanceFromB := bfs(b, target, graph)
 
 	// x+y = distanceFromA
 	// rows-1-x+y = distanceFromB
-	x := (ROWS - 1 + distanceFromA - distanceFromB) / 2
+	x := (rows - 1 + distanceFromA - distanceFromB) / 2
 	y := distanceFromA - x
 
 	return x, y
@@ -119,7 +111,7 @@ func bfs(a, b int, graph Graph) int {
 	return -1
 }
 
-func findTwoAdjacentCorner(g Graph) (int, int) {
+func findTwoAdjacentCorner(g Graph, rows int) (int, int) {
 	corners := make([]int, 4)
 	i := 0
 	for a, neighbors := range g {
@@ -135,7 +127,7 @@ func findTwoAdjacentCorner(g Graph) (int, int) {
 			continue
 		}
 		d := bfs(a, x, g)
-		if d == ROWS-1 {
+		if d == rows-1 {
 			b = x
 			break
 		}

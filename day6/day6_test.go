@@ -36,26 +36,26 @@ const (
 )
 
 func TestPartA(t *testing.T) {
-	expected1 := 6
+	expected1 := "6"
 	result1 := PartA(data1)
 
-	expected2 := 23
+	expected2 := "23"
 	result2 := PartA(data2)
 
 	if expected1 != result1 {
-		t.Fatalf("\nExpected = %d\nResult = %d\n", expected1, result1)
+		t.Fatalf("\nExpected = %s\nResult = %s\n", expected1, result1)
 	}
 
 	if expected2 != result2 {
-		t.Fatalf("\nExpected = %d\nResult = %d\n", expected2, result2)
+		t.Fatalf("\nExpected = %s\nResult = %s\n", expected2, result2)
 	}
 }
 
 func TestPartB(t *testing.T) {
-	expected := 0
-	result := PartB(data1)
+	expected := "12,22"
+	result := solvePartB(data1, 7, 3, []Coord{{11, 20}, {10, 22}, {12, 20}})
 
 	if expected != result {
-		t.Fatalf("\nExpected = %d\nResult = %d\n", expected, result)
+		t.Fatalf("\nExpected = %s\nResult = %s\n", expected, result)
 	}
 }

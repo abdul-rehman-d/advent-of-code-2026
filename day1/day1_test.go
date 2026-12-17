@@ -29,19 +29,19 @@ const (
 )
 
 func TestPartA(t *testing.T) {
-	expected := 186276
+	expected := "186276"
 	result := PartA(data)
 
 	if expected != result {
-		t.Fatalf("\nExpected = %d\nResult = %d\n", expected, result)
+		t.Fatalf("\nExpected = %s\nResult = %s\n", expected, result)
 	}
 }
 
 func TestPartB(t *testing.T) {
-	expected := 193050
+	expected := "193050"
 	result := PartB(data)
 
 	if expected != result {
-		t.Fatalf("\nExpected = %d\nResult = %d\n", expected, result)
+		t.Fatalf("\nExpected = %s\nResult = %s\n", expected, result)
 	}
 }

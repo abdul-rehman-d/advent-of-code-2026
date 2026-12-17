@@ -1,11 +1,12 @@
 package day1
 
 import (
+	"fmt"
 	"strconv"
 	"strings"
 )
 
-func PartA(data string) int {
+func PartA(data string) string {
 	lines := strings.Split(data, "\n")
 
 	hashmap := map[int]int{}
@@ -40,5 +41,5 @@ func PartA(data string) int {
 		}
 	}
 
-	return three[0] * three[1] * three[2]
+	return fmt.Sprintf("%d", three[0]*three[1]*three[2])
 }

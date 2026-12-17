@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-func PartB(data string) int {
+func PartB(data string) string {
 	lines := strings.Split(data, "\n")
 
 	hashmap := map[int]int{}
@@ -53,5 +53,5 @@ func PartB(data string) int {
 		ans *= x[0]
 	}
 
-	return ans
+	return fmt.Sprintf("%d", ans)
 }

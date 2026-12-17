@@ -11,7 +11,7 @@ type Op struct {
 	call func(int) int
 }
 
-func PartA(data string) int {
+func PartA(data string) string {
 	data, _, _ = strings.Cut(data, "\n")
 	ops := parseOps(data)
 
@@ -33,7 +33,7 @@ func PartA(data string) int {
 		n += x
 	}
 
-	return n
+	return fmt.Sprintf("%d", n)
 }
 
 func parseOps(data string) []Op {

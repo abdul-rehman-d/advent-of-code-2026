@@ -10,7 +10,7 @@ import (
 type Neighbors map[int]bool
 type Graph = map[int]Neighbors
 
-func PartA(data string) int {
+func PartA(data string) string {
 	graph := makeGraph(data)
 
 	for len(graph) > 1 {
@@ -29,10 +29,10 @@ func PartA(data string) int {
 	}
 
 	for k := range graph {
-		return k
+		return fmt.Sprintf("%d", k)
 	}
 
-	return -1
+	return fmt.Sprintf("%d", -1)
 }
 
 func print(g Graph) {

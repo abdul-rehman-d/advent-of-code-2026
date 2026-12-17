@@ -2,10 +2,11 @@ package day3
 
 import (
 	"advent-of-code-2026/utils"
+	"fmt"
 	"strings"
 )
 
-func PartB(data string) int {
+func PartB(data string) string {
 	grid := utils.NewGrid(data)
 	l := len(strings.Split(data, "\n"))
 	n := 0
@@ -32,5 +33,5 @@ func PartB(data string) int {
 		}
 	}
 
-	return n
+	return fmt.Sprintf("%d", n)
 }

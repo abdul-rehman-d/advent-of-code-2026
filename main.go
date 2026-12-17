@@ -29,8 +29,10 @@ func getChallengeInput(i int) string {
 func getMainFileContents(day int, part string) string {
 	return fmt.Sprintf(`package day%d
 
-func Part%s(data string) int {
-	return 0
+import "fmt"
+
+func Part%s(data string) string {
+	return fmt.Sprintf("%%d", 0)
 }
 `, day, part)
 }
@@ -47,21 +49,21 @@ const (
 )
 
 func TestPartA(t *testing.T) {
-	expected := 0
+	expected := "0"
 	result := PartA(data)
 
 	if expected != result {
-		t.Fatalf("\nExpected = %%d\nResult = %%d\n", expected, result)
+		t.Fatalf("\nExpected = %%s\nResult = %%s\n", expected, result)
 	}
 }
 
 
 func TestPartB(t *testing.T) {
-	expected := 0
+	expected := "0"
 	result := PartB(data)
 
 	if expected != result {
-		t.Fatalf("\nExpected = %%d\nResult = %%d\n", expected, result)
+		t.Fatalf("\nExpected = %%s\nResult = %%s\n", expected, result)
 	}
 }
 `, day)
@@ -69,7 +71,7 @@ func TestPartB(t *testing.T) {
 
 func solve(day int) {
 
-	partA := []func(string) int{
+	partA := []func(string) string{
 		day1.PartA,
 		day2.PartA,
 		day3.PartA,
@@ -77,7 +79,7 @@ func solve(day int) {
 		day5.PartA,
 		day6.PartA,
 	}
-	partB := []func(string) int{
+	partB := []func(string) string{
 		day1.PartB,
 		day2.PartB,
 		day3.PartB,
@@ -98,8 +100,8 @@ func solve(day int) {
 	partBSolution := partB[day-1](input)
 	partBTimeTaken := time.Now().Sub(startTime).Milliseconds()
 
-	fmt.Printf("Part A Answer => %d\n", partASolution)
-	fmt.Printf("Part B Answer => %d\n", partBSolution)
+	fmt.Printf("Part A Answer => %s\n", partASolution)
+	fmt.Printf("Part B Answer => %s\n", partBSolution)
 	fmt.Printf("Part A Time => %dms\n", partATimeTaken)
 	fmt.Printf("Part B Time => %dms\n", partBTimeTaken)
 }

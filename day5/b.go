@@ -5,7 +5,7 @@ import (
 	"strings"
 )
 
-func PartB(data string) int {
+func PartB(data string) string {
 	data, _, _ = strings.Cut(data, "\n")
 	ops := parseOps(data)
 
@@ -32,5 +32,5 @@ func PartB(data string) int {
 		n += x
 	}
 
-	return n
+	return fmt.Sprintf("%d", n)
 }
